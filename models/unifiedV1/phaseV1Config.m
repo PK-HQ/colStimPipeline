@@ -1,0 +1,33 @@
+function cfg = phaseV1Config(mode,options)
+% Explicit smoke and production presets; neither changes spatial resolution.
+if nargin==0, mode = 'smoke'; end
+if nargin<2, options = struct(); end
+dataRoot = unifiedV1DataRoot();
+if isfield(options,'DataRoot'), dataRoot = options.DataRoot; end
+cfg = struct('Mode',mode,'DataRoot',dataRoot, ...
+    'ModelFile',fullfile(dataRoot,'Chip','Meta','summary','statisticsL-final43.mat'), ...
+    'UseParallel',false,'NumWorkers',4,'NumRestarts',3, ...
+    'PrimaryDecoders',{{'Columnar','FeatureSF','FeatureSFPhase'}}, ...
+    'FComplex',[.50 .70 .80 1.00],'PrimaryFComplex',.70, ...
+    'RunJointDiagnostic',false,'RunFits',true,'MakePlots',true, ...
+    'SaveFullPopulation',false,'IncludeMatchedFilterControl',false, ...
+    'NativeRobustness',false,'Seed',417,'VisualGainBounds',[.01 10], ...
+    'SigmaRelBounds',[.01 100],'GOptoBounds',[0 1000], ...
+    'BaselineEvaluations',1000,'OptoEvaluations',4000,'JointEvaluations',10000, ...
+    'Tolerance',1e-5,'DensePoints',101);
+switch mode
+    case 'smoke'
+        cfg.FComplex = .70; cfg.NumRestarts = 1;
+        cfg.BaselineEvaluations = 40; cfg.OptoEvaluations = 60;
+        cfg.JointEvaluations = 1000;
+    case 'production'
+        cfg.UseParallel = true;
+    otherwise
+        error('phaseV1:Mode','Choose smoke or production.');
+end
+names = fieldnames(options);
+for j = 1:numel(names)
+    assert(isfield(cfg,names{j}),'Unknown phase option: %s',names{j});
+    cfg.(names{j}) = options.(names{j});
+end
+end
