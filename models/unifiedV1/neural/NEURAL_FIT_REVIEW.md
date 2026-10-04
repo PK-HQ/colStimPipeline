@@ -287,3 +287,21 @@ This writes plotRegenerationValidation.txt and regenerates the five PNGs.
 Do not invoke validateJanuaryNeuralFit/runJanuaryNeuralFit again for this repair.
 R2023b standalone mlint clean; new graphics runtime pending the above command.
 No numerical code/calibration/parameter bounds/scientific values changed.
+
+## Completed selective contrast-modulation diagnostic (2026-10-03)
+
+See CONTRAST_MODULATION_REVIEW.md for the complete four-pair and combined results.
+Scientific clarification supersedes any earlier unqualified "contrast amplification" wording:
+the eight deltas are matched-baseline signed orientation-projection effects,
+R(patterned opto + visual) - R(matched baseline + visual), at each matched orientation/contrast.
+The diagnostic is contrast modulation of the signed orientation-selective opto effect.
+Empirical point estimates are positive 4/4; N3 predictions are negative 4/4.
+Individual bootstrap intervals all cross zero. The prespecified mean is 2.8962e-4 dF/F
+(SE 1.1172e-4; percentile95 [0.6928e-4,5.0429e-4]; 4981/5000 draws >0).
+N3 mean is -0.1523e-4 dF/F. Existing replicate covariance is preserved.
+This is not total opto/neural amplification or evidence of superadditivity, and does not
+by itself justify architecture expansion. A separate matched-baseline common-mode /
+total-response analysis is required before claims about optogenetic subadditivity or
+normalization; do not start it yet. Stop for scientific review.
+Prior validated milestone checkpoint: 027f52e7400d5996faa9209965e8929aed9cf2c1,
+tag unifiedV1Phase-neural-constrained-fit. Diagnostic scientifically reviewed on 2026-10-04; separate local checkpoint tag unifiedV1Phase-signed-contrast-modulation. No push.
