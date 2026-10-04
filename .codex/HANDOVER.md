@@ -1,3 +1,364 @@
+# Current handover — reviewed empirical milestone checkpoint
+
+Pooled-C0 empirical work passed scientific review and is being checkpointed under
+local tag unifiedV1Phase-native-pooled-c0. This checkpoint contains the validated
+native/pooled code, tests, provenance/timing reviews, this handover, and exact
+SHA256-verified copies of all five known empirical artifact folders under:
+outputs/unifiedV1Phase/native-pooled-c0
+Original artifact folders remain intact. No unrelated/calibration files included.
+No push. Protected earlier checkpoints unchanged.
+
+Next authorized task: begin an UNCOMMITTED frozen-upstream population diagnostic.
+Trace existing post-normalization activity and feature collapses; define a simple
+decoder-independent net observable before inspecting its agreement. Compute pooled-C0
+matched net and existing target-aligned signed modulation at least N0/N3 without
+fitting any parameters/calibration/decoder/recruitment. Use canonical pooled
+empirical signs and combined intervals below. Stop for numerical/scientific review.
+
+---
+# Current handover — 2026-10-04 pooled-C0 empirical correction COMPLETE
+
+## Next task
+STOP for scientific review. Read models/unifiedV1/neural/POOLED_C0_REVIEW.md.
+No architecture expansion, model refit, calibration/projection/decoder changes.
+Current milestone remains uncommitted; no push. No MATLAB command required.
+
+## Validated analysis / provenance
+Authoritative gaStabIntegrate response frames4:10 inclusive, normalization/anchor1:3,
+nominal200-500ms trial/fixation reference, approximately20Hz. Task onset150ms implies
+intended approximate50ms response latency. Imaging-trigger/behavioral-clock offset
+unresolved but explicitly NONBLOCKING. Legacy20ms display shift NOT applied.
+Fixation-marker size explicitly irrelevant: no filtering, stratification,
+pre/post analysis or target-count rebalancing.
+C0 Gabor gain0/offset127 verified; nominal orientation metadata only.
+All canonical saved-valid trials retained; getUsableTrials.m unchanged.
+
+R2C0=conditions2+7 (12+12)=24;
+R4C0T0=3+13 (9+10)=19;
+R4C0T90=4+14 (10+10)=20.
+C40baseline6/11=12each; R4c11/12/21/22=10each.
+C0 orientation/congruency undefined; T0/T90 separate.
+Fresh joint trial-bootstrap5000 replicates, MT19937 seed4172603.
+Each pool resampled from underlying trial rows, not condition means or old draws.
+Common R2C0 reused all4pairs; C40R2 reused targets withinvisual; R4C0 reused both
+visuals within target. Same positions for all populations/ROIs/projection.
+Trial identities/slices and one-based positions saved. No artificial cross-run pairing.
+
+## Actual pooled numerical results (raw dF/F)
+SNR pooledC0effectsT0=.0007279135,T90=.0013051845 (both CIs cross0).
+SNR netmodulations [V0T0,V0T90,V90T0,V90T90]:
+[-.0059439295,-.0063745271,-.0072010521,-.0045830509], negative4/4.
+Only V90T0 individualnet95%CI whollybelow0.
+Combined mean=-.0060256399,SE=.0028019780,
+95%CI[-.0114742868,-.0005065349],fraction<0=.9836.
+Localnetmod negative4/4 now (previousV90T90 positive becomesnegative);
+localcombined=-.0062353480,CI[-.0138660428,.0011831007]cross0.
+Contour1combined=-.0060307440,CI[-.0114894533,-.0004973917],agreesSNR.
+
+Target-aligned existing signed projection modulations:
+[.000011641745,.000366788402,.000365631264,.000407532086], positive4/4.
+All individualCIs cross0; V0T0fraction>0=.522.
+Combined=.000287898374,SE=.000113547201,
+CI[.000067424661,.000503868701],fraction>0=.9952.
+RawT0signedmod negative; only signed projection is target sign-aligned.
+Do not call signed bias modulation total opto/neural amplification or superadditivity.
+
+Both SNR target/opponent modulations negative4/4; combinedtarget=-.0058720105,
+opponent=-.0066550102, both combinedCIs below0.
+Relative inference changes: SNRV90T0 target-minus-opponent=.001936271,
+CI[.000768010,.003127514]above0 (opponent falls more; both fall).
+SNRV0T90 relative point flips topositive butCI crosses0.
+LocalV0T90 relativeCI above0; localV90T0 unresolved; priorlocalV90T90CI nowcrosses0.
+Aperture/condition dependence; no uniform redistribution or architecture conclusion.
+
+Negativecontrol retained originalnominalC0 groups withallROI/population metrics.
+SNR V90-minus-V0 difference R2=.002973891,
+R4T0=-.006370378,R4T90=-.003528245.
+PriorcausalC0nominaldifferencesT0=-.009344269,T90=-.006502136.
+PooledsharedC0reference removesnominaldifference bydefinition (0 ineachreplicate),
+not elimination of underlying trialnoise. No mechanism attribution.
+
+## Runtime / tests
+9/9 NEW scientific regressiontests PASS. No accepted oldtests rerun.
+RealJanuaryruntime directnative validtrialmeans matchacceptedcache.
+Independent pooledmaps fromoriginalconcatenatedslices reproduceallROI/column
+modulations maxabs1.6566609195578508e-16.
+Inputhashes remainunchanged. NumericMAT allarraysroundtrip PASS.
+NativeCSVstats fromjointdraws reproducewithin1.22e-17.
+2SVG/PNGfigures visuallyinspected. No MATLAB launch.
+Trialbootstrapconditionalonfixedmasks/maps; run drift/calibration/mask uncertainty
+and residualgreen-reference differences notestimated. No newwarp/filter.
+
+## Files changed (UNCOMMITTED)
+models/unifiedV1/neural/januaryPooledC0.py
+models/unifiedV1/neural/tests/testJanuaryPooledC0.py
+models/unifiedV1/neural/POOLED_C0_REVIEW.md
+models/unifiedV1/neural/JANUARY_RESPONSE_WINDOW_REVIEW.md (gate resolved)
+models/unifiedV1/neural/JANUARY_C0_PHYSICAL_AUDIT.md (historical superseding note)
+models/unifiedV1/neural/NATIVE_OPTO_DECOMPOSITION_REVIEW.md (historical superseding note)
+.codex/HANDOVER.md
+No structural MATLAB changes; repo-map not regenerated.
+Outputroot:
+C:/Users/pt8363/.codex/visualizations/2026/10/03/01a1039d-e74e-7133-9bfb-73c23559d970/january-pooled-c0
+januaryPooledSummary.mat (13,181bytes,75 numeric summaryarrays,roundtripPASS);
+januaryPooledC0.mat; effects/modulation/combined/baseline/signed/redistributionCSVs;
+januaryC0NominalLabelNegativeControl.csv; januaryPooledTrialObservableColumns.csv;
+januaryPooledProvenance.json; januaryPooledBrief.json; validationReport.json;
+januaryPooledNetAndSignedModulation.svg/.png;
+januaryPooledTargetOpponentModulation.svg/.png;
+POOLED_C0_REVIEW.md; reviewJanuaryPooledC0.py.
+
+## Git / protected state
+Branch codex/unified-v1-phase;HEAD03a4756091ed497dab8d7cb348a3f5a087baa4bc.
+No new staging/commit/push. Unrelated changes/animal sourcefiles untouched.
+Protected pre-neural/extractor and priorneural-fit/signedcheckpointtags unchanged.
+All earlieroutputs/audits below preserved ashistorical; timing/marker stops superseded.
+
+## Takeover prompt
+Read AGENTS.md and this handover. Corrected pooled-C0 empiricalanalysis is complete
+and awaiting scientific review. Use POOLED_C0_REVIEW.md and savedresults; do not
+rediscover settledROI/trial/Gabor/windowprovenance. Net meanattenuation and signed
+bias modulation coexist; target/opponentrelativefindings changed withpooling but
+remain aperture/conditiondependent. No modelwork authorized beyond this milestone.
+
+---
+# Current handover — 2026-10-04 response-window verification gate
+
+## Next task
+STOP for timing review before pooled C0 recomputation.
+Read models/unifiedV1/neural/JANUARY_RESPONSE_WINDOW_REVIEW.md.
+Fixation-marker issue is explicitly superseded by user: ignore it entirely;
+no filtering, stratification, pre/post marker analysis, or N equalization.
+Use all saved-valid trials; utils/getUsableTrials.m untouched.
+
+## IMPLEMENTED / VALIDATED
+Saved R2/R4 native StabIntgS004E010 products both iFramesIntg4:10,
+anchor/normalization1:3, DAVersion4.2.10.
+TS frame rate20Hz; FrameDuration50.00199890136719ms.
+gaStabIntegrate.m lines241-243 averages selected stabilized frames and
+normalizes to1:3; no event-time realignment.
+Nominal k*50 labels match200-500ms; actual k*saved duration200.008-500.020ms.
+However saved DurationPreTOn120ms and all current saved-valid comparison
+trials have TimeStimStart-TimeOITrigger120ms, not requested150ms.
+Legacy saTimeCourseROI.m sets DelayOI20ms for AllegroClient and uses
+k*FrameDuration-DelayOI ->180.008-480.020ms. Saved PreStimulus isNaN.
+This separate legacy display axis does not change gaStabIntegrate indices.
+Exact requested physical fixation/onset alignment NOT VERIFIED;
+do not label the frame selection as physically confirmed50-350ms after onset.
+No map/window changed; no pooled statistics/bootstrap/model computation yet.
+Saved-valid mappings and accepted source hashes verified by read-only runtime.
+C0 Gabor identity established previously; nominal orientation metadata only.
+Candidate pool counts R2=24,T0=19,T90=20; unequal Ns accepted; C0 congruency undefined.
+
+## Files / state
+New uncommitted models/unifiedV1/neural/JANUARY_RESPONSE_WINDOW_REVIEW.md.
+Superseding notes in JANUARY_C0_PHYSICAL_AUDIT.md and
+NATIVE_OPTO_DECOMPOSITION_REVIEW.md; this handover updated.
+Output root:
+C:/Users/pt8363/.codex/visualizations/2026/10/03/01a1039d-e74e-7133-9bfb-73c23559d970/january-response-window-audit
+auditJanuaryResponseWindow.py; januaryResponseWindowAudit.json;
+januarySavedTrialEventTiming.csv; JANUARY_RESPONSE_WINDOW_REVIEW.md.
+Prior native/signed/model outputs and historical audit remain preserved.
+No code/model/calibration/projection/decoder/legacy changes; no MATLAB launch.
+Branch codex/unified-v1-phase;HEAD03a4756091ed497dab8d7cb348a3f5a087baa4bc.
+No staging/commit/push; protected checkpoints unchanged.
+
+## Takeover prompt
+Read AGENTS.md and this handover. Marker size is irrelevant per user and
+must not partition trials. Current timing gate: saved frame4:10 labels
+nominal200-500ms, but acquisition metadata records120ms stimulus delay and
+legacy display uses20ms offset. Requested exact fixation/onset alignment
+needs scientific reconciliation; no re-integration or pooling performed.
+Use response-window review; do not rediscover settled trial/Gabor/ROI provenance.
+
+---
+# Current handover — 2026-10-04 C0 correction physical-audit STOP
+
+## Next task
+STOP for scientific review; do not pool/rebootstrap yet.
+Read models/unifiedV1/neural/JANUARY_C0_PHYSICAL_AUDIT.md.
+User explicitly required stopping if any unexpected physical stimulus difference exists.
+No extra user input is needed for trial sorting; saved-valid provenance remains settled.
+The stop concerns a newly observed physical visual confound, not trial sorting.
+
+## IMPLEMENTED / VALIDATED
+Read-only saved January R2/R4 C0 audit completed.
+Condition pairs2/7,3/13,4/14 match in all fields except GaborOrt; StimCon=0.
+All63 saved-valid C0 trials have Gabor Gain=0, Offset=127.
+R2 graphics invariant except Condition/TrialNum metadata.
+Unexpected R4 fixation-marker size0.15 ->0.20 at original TS trial194,
+TimeNow170026; FPSize agrees with Graphics{6}.Size and Graphics{7}.Size.
+Graphics{7}.FrameBuffer=[8 14 10] includes stimulus frame14.
+Saved-valid group size0.15/0.20 counts:
+R2c2=12/0;R2c7=12/0;
+R4c3=5/4;R4c13=6/4;R4c4=6/4;R4c14=4/6.
+Condition table misses this trial-level change. It is shared over run time,
+with different mixtures by nominal group; not a different C0 Gabor.
+Candidate pool counts24/19/20 (R2/T0/T90); pooling NOT performed.
+Saved-valid mappings and prior source TS hashes PASS; inputs unchanged.
+No bootstrap/fits/surfaces/MATLAB launches/model/projection/calibration changes.
+C0 congruency undefined. Earlier nominal-label native results remain historical.
+No corrected modulation results exist; do not reuse older numbers as pooled estimates.
+
+## Current files / artifacts
+New uncommitted models/unifiedV1/neural/JANUARY_C0_PHYSICAL_AUDIT.md.
+Updated this handover and superseding note in NATIVE_OPTO_DECOMPOSITION_REVIEW.md.
+Artifact root:
+C:/Users/pt8363/.codex/visualizations/2026/10/03/01a1039d-e74e-7133-9bfb-73c23559d970/january-pooled-c0-audit
+auditJanuaryC0Physical.py; januaryC0PhysicalAudit.json;
+januaryC0PhysicalTrialAudit.csv; JANUARY_C0_PHYSICAL_AUDIT.md.
+All prior native/signed/fit products preserved. No structural MATLAB changes.
+Branch codex/unified-v1-phase; HEAD03a4756091ed497dab8d7cb348a3f5a087baa4bc.
+No new commit/staging/push. Protected tags unchanged; earlier milestone docs below.
+
+## Takeover prompt
+Read AGENTS.md and this handover. C0 Gabor identity passes, but acquisition-era
+R4 saved-valid trials reveal a physical fixation-marker size change, with
+different proportions in nominal C0 groups. User's explicit stop condition
+has been enforced. Review JANUARY_C0_PHYSICAL_AUDIT.md; do not silently pool
+or introduce a different analysis. Saved trial sorting/provenance needs no rediscovery.
+
+---
+# Current handover — 2026-10-04 native empirical decomposition complete
+
+## Next task
+STOP for scientific review of the empirical native-map result.
+Read models/unifiedV1/neural/NATIVE_OPTO_DECOMPOSITION_REVIEW.md.
+No model analogue, recalibration, N0-N3/upstream refit, decoder changes, or architecture expansion.
+No additional MATLAB command is required; new Python diagnostic runtime/tests completed.
+Older mask-ambiguity stops below are superseded by the user's SNR-primary decision.
+
+## IMPLEMENTED / VALIDATED
+Primary ROI: exact independently saved imagingData.mask(:,:,36),107052 pixels.
+Secondary: historically selected target-specific local contours74(T0)/64(T90),41194/46958 pixels.
+Optional sensitivity: index1,broadest saved positive-threshold Gaussian contour,106666 pixels.
+No Gaussian fit run; no mask regeneration, map filtering/warping or projector mapping.
+
+Narrow provenance resolved: JanuaryR4=datastruct113=summaryblock36 has[74,64].
+[53,63] belongs to February2 entries120-122 in the inspected exptListBiasingFullChip.m.
+setupEnv runs the list without remapping; loadBitmapData copies the selectors;
+isolateColumns multiplies by gaussfit area. Acquisition TS explicitly namesC74/C64 bitmaps.
+Later summaries agree. Reverse-projected saved camera bitmaps are not asserted to equal
+the pre-projector design pixel-for-pixel and were not used to derive masks.
+fit2Dgaussian exact source:
+\\172.17.49.6\data\users\PK\corePipeline\FEXfunctions\nootz\fit2Dgaussian.m
+First input=nContourLevels;200 is count,not outer index. Higher k shrinks masks;
+index1 broadest,index200 smallest. No saved unthresholded-full-footprint index.
+
+8/8 new tests PASS. Real January saved-valid trial runtime PASS.
+Native R2/R4 averages exactly reproduce saved maps; manual ROI mean maxerror1.388e-16.
+Original per-trial projections maxerror9.931e-17 (validation only).
+Original 5000 signed bootstrap draws reconstructed withseed4172603,mt19937ar,
+maxerror2.168e-18. Same positions reused for all metrics/ROIs; baseline reused across targets.
+Actual positions,slice/TS lists,trial means and joint draws now saved in the numeric MAT.
+Compressed MAT all90 arrays unchanged on roundtrip; derived CSV reproduced exactly.
+Seven SVG/PNG figures and contact sheet visually inspected.
+No MATLAB launched; no prior fit/bootstrap/surfaces or accepted tests rerun.
+
+## Scientific results (raw dF/F)
+SNR net40-minus0 point modulations:
+V0/T0=-.01078371;V0/T90=-.00962560;V90/T0=-.00269656;V90/T90=-.00133198.
+Visual0 percentile95 intervals exclude0; visual90 intervals cross0.
+SNR mean=-.00610946,SE=.00280723,CI[-.01153177,-.00049008],fraction<0=.9844.
+Local mean=-.00633633,SE=.00386933,CI[-.01400668,.00109072],fraction<0=.9516;
+local3/4points negative, V90/T90 positive. Broadest-contour sensitivity matches SNR closely.
+Baseline visual drive positive: SNR V0=.02125477,V90=.02198149,intervals above0.
+Both SNR column-pool modulations negative inall4pairs.
+Incongruent target/opponent modulations both negative; relative redistribution depends
+on ROI/condition. All four SNR/local incongruent target-minus-opponent CIs cross0.
+No uniform target-activation/opponent-suppression attribution established.
+Prior signed-selective modulation increase coexists with decreasing SNR net increment.
+Weighted signed projection and unweighted pool means are different observables.
+Local apertures differ bytarget; report means and note aperture effects.
+
+## UNRESOLVED / limits
+Trial bootstrap excludes cross-run drift, calibration/mask uncertainty and residual
+reference-green versus green3 registration differences. Native maps remain same-index
+as requested. Net attenuation is empirical and conditional; not proof of normalization.
+
+## Files changed in this milestone (UNCOMMITTED)
+models/unifiedV1/neural/januaryNativeOptoDecomposition.py
+models/unifiedV1/neural/tests/testJanuaryNativeOptoDecomposition.py
+models/unifiedV1/neural/NATIVE_OPTO_DECOMPOSITION_REVIEW.md
+models/unifiedV1/neural/NATIVE_MAP_MASK_AUDIT.md (superseding note)
+.codex/HANDOVER.md
+No MATLAB structural changes; repository map not regenerated.
+Output CSV/MAT/JSON/review/validation/7figurepairs:
+C:/Users/pt8363/.codex/visualizations/2026/10/03/01a1039d-e74e-7133-9bfb-73c23559d970/january-native-opto-decomposition
+
+## Git / protected state
+Branch codex/unified-v1-phase;HEAD03a4756091ed497dab8d7cb348a3f5a087baa4bc.
+Previous reviewed signed diagnostic checkpoint/tag remains intact.
+No new milestone commit or push; unrelated changes/animal data untouched.
+unifiedV1Phase-pre-neural ->6fe5021f13a4d8bf2843468a06ddeb4a76ceac97
+unifiedV1Phase-neural-extractor ->fb5e2971669b2232656aff872f4f28179a91f400
+unifiedV1Phase-neural-constrained-fit ->027f52e7400d5996faa9209965e8929aed9cf2c1
+unifiedV1Phase-signed-contrast-modulation ->03a4756091ed497dab8d7cb348a3f5a087baa4bc
+
+## Takeover prompt
+Read AGENTS.md and this handover. Empirical native SNR/local analysis is complete and
+awaiting scientific review. Use the numerical review and saved outputs; no mask stop
+remains. Preserve conditional interpretation, aperture differences and unchanged model.
+Prior handovers below are historical.
+
+---
+# Current handover — 2026-10-04 native-map canonical-mask ambiguity stop
+
+## Next task / UNRESOLVED
+User requests empirical January native unfiltered matched-baseline net/column decomposition.
+Required STOP reached: no unambiguous separately designated primary Gaussian-evoked footprint
+was found. Read models/unifiedV1/neural/NATIVE_MAP_MASK_AUDIT.md.
+Need exact saved primary footprint file/variable/index; also resolve using target-specific
+central contours74/64 versus an existing common contour. Do not invent/refit/merge masks.
+
+## IMPLEMENTED / VALIDATED
+Reviewed signed diagnostic checkpoint completed FIRST:
+HEAD 03a4756091ed497dab8d7cb348a3f5a087baa4bc, branch codex/unified-v1-phase.
+Annotated local tag unifiedV1Phase-signed-contrast-modulation. Five scoped files committed,
+including handover explicitly requested by the user. No push; older tags unchanged.
+Previous signed diagnostic/tests remain accepted; not rerun.
+
+Read-only mask audit: statisticsL-full43.mat block36 / datastruct113 is 20240126R4;
+reference111 is R0, baseline R2. SNR107052 pixels exactly matches R0 OrientationP2 Mask.
+Gaussian file has 200 nested contours. Stored contour1=106666 pixels is a candidate,
+not a proven primary selection. CentralT0 index74=41194 pixels, T90 index64=46958 pixels;
+both inside contour1 inside SNR on saved reference grid, zero outsideSNR.
+Masks tested match original gaussianFit.mat exactly. Existing columns=[0,90], binary
+reference masks3247/2701 pixels, no overlap; source product M28S20240126P2.mat verified.
+Historical demo "displayedGaussianFootprint" is the larger CENTRAL contour; does not
+supply a separately defined broader primary footprint. No January demo maps saved.
+Native-frame hierarchy not asserted. No projector BMP used; no new registration/filtering.
+Bootstrap source code retains draws/provenance/seed but not resampling indices.
+Future implementation must reconstruct the same MATLAB mt19937ar condition plan and
+verify original signed-draw reproduction before using new observable uncertainty.
+
+## PROPOSED
+After canonical mask clarification: implement native DeltaMap=R4-R2 exact matching;
+net/0/90/target/opponent effects and contrast modulations, baseline visual drive;
+paired 5000-trial bootstrap, regression tests and compact review figures/CSV/MAT.
+No model analogue, calibration, refit, architecture expansion, or September.
+
+## Files changed in new milestone (uncommitted)
+models/unifiedV1/neural/NATIVE_MAP_MASK_AUDIT.md
+.codex/HANDOVER.md
+Audit metadata/inspection artifacts:
+C:/Users/pt8363/.codex/visualizations/2026/10/03/01a1039d-e74e-7133-9bfb-73c23559d970/january-native-map-audit
+No new empirical response numbers, bootstrap or MATLAB runtime/tests yet.
+No MATLAB structure changes; map not regenerated. Unrelated working-tree changes untouched.
+
+## Protected checkpoints
+unifiedV1Phase-pre-neural -> 6fe5021f13a4d8bf2843468a06ddeb4a76ceac97
+unifiedV1Phase-neural-extractor -> fb5e2971669b2232656aff872f4f28179a91f400
+unifiedV1Phase-neural-constrained-fit -> 027f52e7400d5996faa9209965e8929aed9cf2c1
+unifiedV1Phase-signed-contrast-modulation -> 03a4756091ed497dab8d7cb348a3f5a087baa4bc
+
+## Takeover prompt
+Read AGENTS.md and this handover. Native-map analysis stopped at the user's explicit
+canonical-mask ambiguity requirement. Use the bounded mask audit; do not rediscover
+settled provenance or choose contour1 as primary without canonical identification.
+Prior entries below are historical.
+
+---
 # Current handover — 2026-10-04 reviewed signed diagnostic checkpoint
 
 The user scientifically reviewed and accepted the signed contrast-modulation diagnostic.
