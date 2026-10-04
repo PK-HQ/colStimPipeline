@@ -1,20 +1,108 @@
-# Current handover — reviewed empirical milestone checkpoint
+# Current handover — validated frozen-upstream Case-B checkpoint
 
-Pooled-C0 empirical work passed scientific review and is being checkpointed under
-local tag unifiedV1Phase-native-pooled-c0. This checkpoint contains the validated
-native/pooled code, tests, provenance/timing reviews, this handover, and exact
-SHA256-verified copies of all five known empirical artifact folders under:
-outputs/unifiedV1Phase/native-pooled-c0
-Original artifact folders remain intact. No unrelated/calibration files included.
-No push. Protected earlier checkpoints unchanged.
+User runtime evidence: testJanuaryFrozenUpstream4/4pass; all accepted signed
+predictions reproduce with maxerror0; all N0/N1/N2/N3 CaseB.
+Validated combined net (MODEL units): N0-.000194740131, N1-.000286233378,
+N2-.0000313581864, N3-.0000450911627.
+Validated combined signed (existing calibration): N0-.0000176137145,
+N1-.0000256806759,N2-.0000105932964,N3-.0000152325152.
+Model net has NO empirical dF/F observation calibration: sign/relative contrast
+dependence only. Empirical SNRnetnegative4/4; signedpositive4/4.
 
-Next authorized task: begin an UNCOMMITTED frozen-upstream population diagnostic.
-Trace existing post-normalization activity and feature collapses; define a simple
-decoder-independent net observable before inspecting its agreement. Compute pooled-C0
-matched net and existing target-aligned signed modulation at least N0/N3 without
-fitting any parameters/calibration/decoder/recruitment. Use canonical pooled
-empirical signs and combined intervals below. Stop for numerical/scientific review.
+Package reconciled before checkpoint: januaryFrozenUpstreamAnalyticChecks.csv
+all20rows finite ModelNetModulation copied directly from validated MATLAB CSV.
+Generator now consumes validated results; analyticValidation.json updated.
+Original analytic artifacts/review archived under pre-runtime/ as SUPERSEDED.
+Scientific calculations/MATLAB outputs unchanged.
+Local descriptive checkpoint/tag authorized: unifiedV1Phase-frozen-upstream-case-b.
+No push; unrelated working-tree/calibration/legacy files excluded.
 
+## Next task
+Begin UNCOMMITTED existing-architecture feasibility test on N3's exact validated
+gOpto1 x etaNorm bounds. Dense deterministic grid; no fit or empirical magnitude
+selection. Net and target-aligned signed modulations4pairs and combined means.
+Classify netnegative4/4, signedpositive4/4, both, combinednet-/signed+.
+Plot feasibility map with N0-N3 overlays. Inspect signed sign algebra; do not
+extend the net sign proof to signed without proof.
+Do not refit/calibrate/alter model/decoders/tuning/fractions/spread/recruitment.
+No repeated standalone MATLAB launches after prior startup stall.
+For NEW MATLAB code, finish bounded implementation/static checks then request
+ONE interactive validation command if runtime cannot be accessed reliably.
+Accepted unchanged frozen diagnostic tests need no rerun.
+Stop after new numerical/test review; new milestone uncommitted.
+
+Prior pre-runtime handover retained below as superseded history:
+---
+# Current handover — 2026-10-04 frozen upstream diagnostic (UNCOMMITTED)
+
+## Next task
+Run ONE diagnostic-only command in the existing interactive MATLAB session:
+addpath('\\172.17.49.6\data\users\PK\colStimPipeline\models\unifiedV1\neural'); r=validateJanuaryFrozenUpstream;
+Then read the generated CSV/MAT/validation.json and finish numerical review.
+No new standalone MATLAB launch: one attempt stalled at startup (>2min), no log
+or test evidence; only that process was stopped, old interactive session untouched.
+Do not claim new MATLAB tests passed. Stop for scientific review after runtime.
+Do not fit/bootstrap/surface/calibrate/alter encoder/decoders/recruitment/architecture.
+Do not commit the new diagnostic or push before review.
+
+## Checkpoint complete
+Branch codex/unified-v1-phase; HEAD00b20d26eaafcee3ae6f4181117333b10d8ec0e4.
+Dedicated empirical commit: Checkpoint reviewed native pooled-C0 empirical analysis.
+Annotated tag unifiedV1Phase-native-pooled-c0 peels to that exact HEAD.
+75 scoped files; included all empirical code/tests/reviews/handover and SHA256-
+verified copies of the five known artifact directories under
+outputs/unifiedV1Phase/native-pooled-c0. Original outputs intact.
+Unrelated working-tree changes/calibration work excluded. No push.
+Protected earlier tags unchanged.
+
+## IMPLEMENTED
+New frozenUpstreamContrast.m uses existing observePhaseV1Population outputs,
+net=mean(Population(:)), all101x101positions/fourSF/twelveorientationchannels.
+Existing frozen complex fraction=.7; simple fraction=.3 averages4phases;
+fixed simpleScale retained. Full post-normalization class/phase marginal.
+No model-to-camera mapping, decoder weight or net measurement calibration.
+No-pattern baseline C0 once plus V0/V90C40; patterned C0 once per target.
+runJanuaryFrozenUpstream.m reads accepted Fit.Models N0-N3, no optimizer;
+verifies each of the8saved signed predictions/state.
+validateJanuaryFrozenUpstream.m performs4focused tests then writes CSV/MAT.
+FROZEN_UPSTREAM_REVIEW.md documents trace, definitions, proof and limitations.
+docs/REPO_MAP.md updated for4new MATLAB paths.
+
+## VALIDATED (analytic/read-only, NOT new MATLAB runtime)
+Accepted signed predictions physically share C0 across nominal visual labels.
+All four frozen states: model signed modulation negative4/4 and combinednegative.
+Empirical signedpositive4/4, combined+.000287898374 CI[+.000067424661,+.000503868701].
+Empirical SNRnetnegative4/4, combined-.006025639888 CI[-.011474286789,-.000506534883].
+Pointwise exact observer identity proves modelnetmodulation<0 for these states:
+-O*V/((V+P+G)*(P+G))-X*P/((V+G)*(V+P+G)).
+Thus qualitative caseB at N0/N3: net direction captured; signed redistribution
+direction missed. This is not sufficient justification for architecture changes.
+N3 eta0 identity: rawtarget-alignedsignedmod=12*netmod.
+Saved-prediction-derived N3net mean-.000045091163 (UNCALIBRATED MODEL units).
+N0signed calibratedmean-.000017613714; N3-.000015232515.
+N0/N1 net MAGNITUDES pending direct MATLAB evaluation.
+Frozenfit SHA256 A6F32180FFDCB4EE753EBE9A2796D81CB11F88991D9433A1254CAFDB62EAED6F unchanged.
+Python analytic cross-check completed, inputhashes recorded. No encoder duplication.
+No existing model/observer/fit/calibration/decoder/getUsableTrials code modified.
+
+## New uncommitted files
+models/unifiedV1/neural/frozenUpstreamContrast.m
+models/unifiedV1/neural/runJanuaryFrozenUpstream.m
+models/unifiedV1/neural/validateJanuaryFrozenUpstream.m
+models/unifiedV1/neural/tests/testJanuaryFrozenUpstream.m
+models/unifiedV1/neural/FROZEN_UPSTREAM_REVIEW.md
+docs/REPO_MAP.md, .codex/HANDOVER.md
+outputs/unifiedV1Phase/frozen-upstream-pooled-c0/
+Current artifacts: analytic CSV, analyticValidation.json, read-only reviewPython.
+MAT/three direct-evaluation CSVs/validation.json generated only after runtime.
+
+## Takeover prompt
+Read AGENTS.md/.codex/HANDOVER.md/FROZEN_UPSTREAM_REVIEW.md. Preserve the empirical
+checkpoint and uncommitted diagnostic. Obtain one interactive MATLAB run above,
+inspect all frozen N0-N3 matched model net/signed results and tests, stop for review.
+Do not rediscover settled provenance or rerun fitting/bootstrap/surfaces.
+
+Earlier empirical review preserved below as historical state:
 ---
 # Current handover — 2026-10-04 pooled-C0 empirical correction COMPLETE
 
