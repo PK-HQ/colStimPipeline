@@ -1,3 +1,115 @@
+# Current handover — validated architecture-feasibility checkpoint
+
+User scientific/runtime validation complete:5/5MATLABtests passed.
+101x101 exact-bound grid:10201points,10100positivegainallnetnegative.
+0signedpositive4/4;0both4/4;0combinednet-/signed+.
+V0T0/V90T90 continuous-domain signednonpositive certificatesPASS;
+combinedcertificatePASS. Incongruentpositivity4219/4217points
+(41.3586903245%/41.3390844035%). Frozenreproductionmax2.5630539357557325e-16.
+ThusgOpto1/sharedeta cannot rescue the empirical4condition/combinedsignpattern.
+No magnitude comparison between modelnet and empiricaldF/F.
+Review/statusupdated;pre-runtimeversionspreservedasSUPERSEDED.
+Current milestone authorized for dedicated localcommit/tag:
+unifiedV1Phase-architecture-feasibility. No push; unrelatedworkexcluded.
+
+## Next task — new UNCOMMITTED mechanism localization
+TracecongruentV0T0/V90T90atN0/N3throughsavedfrozenencoderproducts:
+visual/optonumerators,denominator,target/opponent,signed/net,spatial/SF detail.
+Use savedjanuaryFeasibilityBasis.mat to avoid rebuilding encoder/sweeping.
+Retainclass/phase algebra fromsource; numericalclass/phase separation only if
+available in saved products. Do not invent missing perclass arrays.
+Derive minimal assumptions of congruent sign constraint; inspect where differential
+target/opponent losses emerge before vs after spatial/SF averaging.
+Compareempiricalnet-/signed+andbinarytarget/opponentdecreasewithresolvedrelative
+effectonlyV90T0. Rankminimalcandidatechanges conceptually, no implementation/fit.
+Do not change decoder/calibration/masks/animaldata/legacycode/recruitment/architecture.
+No September, no arbitrary T0/T90-specificgains. Stop for scientific review.
+Preserve protected checkpoints; newworkUNCOMMITTED.
+
+Previous task state retained below as historical/superseded:
+---
+# Current handover — existing-architecture feasibility (UNCOMMITTED)
+
+## Next task — ONE interactive MATLAB run
+addpath('\\172.17.49.6\data\users\PK\colStimPipeline\models\unifiedV1\neural'); f=validateJanuaryArchitectureFeasibility;
+Run in the already-running MATLAB. Do not launch a repeated standalone process:
+prior batch startup stalled; COM attachment was unavailable.
+Then inspect actual counts, percondition signs, feasibility map, reproduction
+errors and domain certificates in outputs/unifiedV1Phase/architecture-feasibility.
+Stop for numerical/scientific review; no fitting/architecture expansion.
+NEW MATLAB5tests and actual101x101encoder sweep PENDING. No actual feasibility
+counts claimed, except netnegativity/zero-gain boundary deduced algebraically.
+
+## Checkpoint COMPLETE
+Branch codex/unified-v1-phase; HEAD36fd2589281dfbad5f06e7e8c8f62c9baa152470.
+Commit: Checkpoint validated frozen-upstream Case-B diagnostic.
+Annotated tag unifiedV1Phase-frozen-upstream-case-b peels to exactHEAD.
+22scopedfiles:4MATLABdiagnostic/testfiles, review/handover, runtimeMAT/CSVs/
+validation and reconciled analytic package. No unrelated/calibration/legacy
+changes included; no push. Earlier protected tags unchanged.
+
+Reconciliation: januaryFrozenUpstreamAnalyticChecks.csv now20finite MATLAB
+ModelNetModulation values, copied without scientific recalculation.
+Generator consumes validated runtime; analyticValidation.json updated.
+Old analytic CSV/script/review preserved under pre-runtime/ as SUPERSEDED.
+User validated frozen diagnostics4/4pass, signed reproductionerror0, allN0-N3B.
+N0netmean-.000194740130798;N1-.000286233378118;
+N2-.0000313581863715;N3-.0000450911626547 (MODELunits only).
+
+## IMPLEMENTED new uncommitted feasibility
+Exact validated bounds from saved result.Fit.Bounds:
+g[0,1.0436616252684185],eta[0,10]. Prespecified101x101uniformphysicalgrid,
+10201points incl101g0;10201-grid fractions and10100positive-g fractions reported.
+Compute4net/4target-alignedsignedmodulations, combinedmeans and4strictcriteria.
+Reuse existing buildPhaseV1Encoder coefficients, no new encoder/observer/tuning.
+No empirical magnitudes used to choose parameters. No fitting/objectivebootstrap.
+Exact factorization M=-g*A(h)-h*B(h),h=g*eta, with integer-product reuse.
+Stable net<=0 pointwise; g0exactzero. Signed is targetloss-minus-opponentloss
+and is NOT generically nonpositive from shared normalization alone.
+A synthetic counterexample establishes this mathematical limitation.
+Continuous-domain monotone rational lower bounds on H (signed=-g*H) report
+conditional domain certificates with conservative positive-sum roundoff allowance.
+Do NOT claim global impossibility if the corresponding certificate is unresolved.
+Actual signed-positive subregions/all4/combined feasibility depend on runtime.
+
+## VALIDATED / pending
+Independent Python synthetic algebra tests5/5PASS:
+exact matched-population identity;net/zero-g sign;eta0orientation-count identity;
+monotone intervalbound coverage;signed-sign counterexample.
+New driver will verify factors against all4accepted frozen-state net/rawsigned
+results (<1e-12) before densegrid; no accepted unchangedtests rerun.
+MATLAB5newtests, actualencoder sweep and figure visual review PENDING.
+Version-sensitive syntax inspected for R2018b; runtime R2018b not claimed.
+Static/source hygiene/scope checks completed. Existing scientificcode unchanged.
+
+## New files (all UNCOMMITTED)
+models/unifiedV1/neural/makeUpstreamContrastBasis.m
+models/unifiedV1/neural/upstreamContrastFactors.m
+models/unifiedV1/neural/sweepUpstreamFeasibility.m
+models/unifiedV1/neural/runJanuaryArchitectureFeasibility.m
+models/unifiedV1/neural/plotJanuaryArchitectureFeasibility.m
+models/unifiedV1/neural/writeJanuaryFeasibilityReview.m
+models/unifiedV1/neural/validateJanuaryArchitectureFeasibility.m
+models/unifiedV1/neural/tests/testJanuaryArchitectureFeasibility.m
+models/unifiedV1/neural/tests/testJanuaryFeasibilityAlgebra.py
+models/unifiedV1/neural/ARCHITECTURE_FEASIBILITY_REVIEW.md
+docs/REPO_MAP.md updated for8newMATLABfiles;thishandoverupdated.
+outputs/unifiedV1Phase/architecture-feasibility/staticValidation.json
+Runtime will generate basisMAT, resultMAT, grid/counts/conditions/certificate/
+rangesCSVs, PNG/FIG, numericalMarkdownreview and validation.json.
+
+## Guardrails / takeover
+Net has no empiricaldF/Fcalibration: sign/relativecontrastdependence only.
+Signed frozen positive slope retained; never applied to net.
+No decoder/SF/orientation/fractions/simpleScale/opto spread/recruitment/calibration/
+behavioral fitting/architecture/getUsableTrials change or empirical resampling.
+If nofeasibleall4orcombined points, report redistribution mismatch with explicit
+grid/domain-proof evidence; if a region exists, ranges/distances only, no fitting.
+Read AGENTS.md/.codex/HANDOVER.md/ARCHITECTURE_FEASIBILITY_REVIEW.md, obtain the
+single interactive runtime above, inspect results and stop. Keep new work uncommitted.
+
+Earlier milestone history (superseded next-task sections) preserved below:
+---
 # Current handover — validated frozen-upstream Case-B checkpoint
 
 User runtime evidence: testJanuaryFrozenUpstream4/4pass; all accepted signed
