@@ -6,7 +6,7 @@ oldPath=path; restore=onCleanup(@() path(oldPath)); addpath(neural,fileparts(neu
 prior='C:/Users/pt8363/.codex/visualizations/2026/10/02/01a0ff05-f273-7de3-8f87-0564f8116101';
 defaults=struct('CalibrationFile',fullfile(prior,'january-calibrated-opto','januaryCalibratedOpto.mat'), ...
     'LinkageFile',fullfile(prior,'january-linkage','januaryOptoLinkage.mat'), ...
-    'Replicates',5000,'Seed',4172603,'GridCount',25);
+    'Replicates',5000,'Seed',4172603,'GridCount',25,'TargetRunID','20240126R4');
 names=fieldnames(options);
 for k=1:numel(names)
     assert(isfield(defaults,names{k}),'Unknown neural fit option: %s',names{k});
@@ -16,11 +16,25 @@ options=defaults;
 if ~exist(outputDir,'dir'), mkdir(outputDir); end
 loaded=load(options.CalibrationFile,'result'); calibrated=loaded.result;
 loaded=load(options.LinkageFile,'result'); linkage=loaded.result; clear loaded
+assert(any(strcmp(options.TargetRunID,{'20240126R4','20240126R3'})), ...
+    'unifiedV1:neural:TargetRun','Only the original R4 or controlled R3 substitution is supported.');
+refreshProvenance=struct();
+if strcmp(options.TargetRunID,'20240126R3')
+    [calibrated,linkage,refreshProvenance]=prepareJanuaryR3LegacyFit(calibrated,linkage,options);
+    writetable(refreshProvenance.SourceHashes,fullfile(outputDir,'r3RefreshSourceHashes.csv'));
+    writetable(refreshProvenance.Observations,fullfile(outputDir,'r3RefreshObservations.csv'));
+    save(fullfile(outputDir,'r3RefreshInputs.mat'),'calibrated','linkage','refreshProvenance','-v7.3');
+end
 assert(abs(calibrated.Calibration.Intercept-0.00021244563475114026)<1e-15 && ...
     abs(calibrated.Calibration.Slope-0.028151331512432903)<1e-14, ...
     'unifiedV1:neural:FrozenCalibration','Expected already validated January affine calibration; no refitting.');
 assert(isequal(calibrated.Comparison.EmpiricalDelta,linkage.EmpiricalMatchedDifferences.EmpiricalDelta));
 [evalModel,details]=makeJanuaryNeuralEvaluator(calibrated,linkage);
+if strcmp(options.TargetRunID,'20240126R3')
+    details.TargetRunID=options.TargetRunID;
+    details.PointIdentities.TargetRunID=repmat("20240126R3",8,1);
+    details.PointIdentities.OptoCondition=details.PointIdentities.R4Condition;
+end
 donor=calibrated.FrozenParameterSource; n0=[donor.Parameters.gOpto donor.Parameters.etaNorm];
 checkpoint=load(calibrated.CheckpointContext.CheckpointFile,'result');
 cfg=checkpoint.result.config; fixed=donor.FullFrozenParameters; clear checkpoint
@@ -37,6 +51,11 @@ assert(max(abs(n0Prediction-calibrated.Comparison.CalibratedModelDelta))<1e-12, 
 fprintf('N0 gOpto1=%.17g etaNorm=%.17g; g2=%.17g g3=%.17g frozen.\n',n0,fixed(8:9));
 fprintf('Bootstrap %d replicates, seed %d, saved-valid condition trials.\n',options.Replicates,options.Seed);
 boot=bootstrapJanuaryNeuralDeltas(linkage,options.Replicates,options.Seed);
+if strcmp(options.TargetRunID,'20240126R3')
+    boot.Summary.TargetRunID=repmat("20240126R3",8,1);
+    boot.Summary.OptoCondition=boot.Summary.R4Condition;
+    boot.Summary.StateRole=repmat("Legacy Cluster-1-calibration R3 sensitivity states",8,1);
+end
 writetable(boot.Summary,fullfile(outputDir,'januaryNeuralUncertainty.csv'));
 save(fullfile(outputDir,'januaryNeuralBootstrap.mat'),'boot','options','-v7.3');
 fprintf('Objective: %s\n%s\nCovariance condition number %.9g\n', ...
@@ -82,6 +101,12 @@ for m=1:4
     end
 end
 identifiability=identify(evalModel,fit,boot);
+if strcmp(options.TargetRunID,'20240126R3')
+    stateRole="Legacy Cluster-1-calibration R3 sensitivity states";
+    metrics.StateRole=repmat(stateRole,height(metrics),1);
+    predictions.StateRole=repmat(stateRole,height(predictions),1);
+    for m=1:4, fit.Models(m).StateRole=stateRole; end
+end
 result=struct('Options',options,'CalibrationFrozen',calibrated.Calibration, ...
     'FrozenContext',details,'Fit',fit,'Bootstrap',boot,'Metrics',metrics, ...
     'Predictions',predictions,'ContrastRatios',ratios,'OptimizationStarts',starts, ...
@@ -90,6 +115,14 @@ result=struct('Options',options,'CalibrationFrozen',calibrated.Calibration, ...
     'Saved Phase V1 cfg.GOptoBounds intersect gOpto1<=frozen gOpto2; buildUnifiedV1Params.etaNormBounds.', ...
     'Status','Neural-only nested fits executed; review residual/ratio figures before scientific decision.', ...
     'UncertaintyLimit','Trial sampling conditional on fixed maps/calibration; no calibration/drift uncertainty or likelihood-ratio confidence claim.');
+result.TargetRunID=options.TargetRunID;
+result.RefreshProvenance=refreshProvenance;
+if strcmp(options.TargetRunID,'20240126R3')
+    result.StateRole=stateRole;
+    result.CanonicalDonorEligible=false;
+    result.CanonicalRefreshStatus=refreshProvenance.CanonicalRefreshStatus;
+    result.Status='Supplementary legacy-calibration R3 sensitivity; never a canonical upstream donor.';
+end
 save(fullfile(outputDir,'januaryNeuralFit.mat'),'result','-v7.3');
 writetable(metrics,fullfile(outputDir,'januaryNeuralFitMetrics.csv'));
 writetable(predictions,fullfile(outputDir,'januaryNeuralFitPredictions.csv'));
@@ -102,7 +135,12 @@ result.Figures=plotJanuaryNeuralFit(result,outputDir);
 save(fullfile(outputDir,'januaryNeuralFit.mat'),'result','-v7.3');
 fid=fopen(fullfile(outputDir,'januaryNeuralFitReport.txt'),'w'); assert(fid>=0);
 closeFile=onCleanup(@() fclose(fid));
-fprintf(fid,'January N0-N3 neural fits; MATLAB %s\n',version);
+fprintf(fid,'January N0-N3 neural fits; target %s; MATLAB %s\n',options.TargetRunID,version);
+if strcmp(options.TargetRunID,'20240126R3')
+    fprintf(fid,'%s\n%s\nCanonicalDonorEligible=false; %s.\n', ...
+        refreshProvenance.Question,refreshProvenance.StateRole,refreshProvenance.CanonicalRefreshStatus);
+    fprintf(fid,'Legacy R4Condition slot denotes R3; see TargetRunID and OptoCondition. Net/pooled signed interaction diagnostics are outside the objective.\n');
+end
 fprintf(fid,'Frozen a=%.17g b=%.17g; intercept cancels in all deltas.\n', ...
     calibrated.Calibration.Intercept,calibrated.Calibration.Slope);
 fprintf(fid,'Bootstrap %d, seed %d (%s).\nObjective: %s\n%s\n', ...

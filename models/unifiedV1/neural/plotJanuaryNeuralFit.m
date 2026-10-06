@@ -1,10 +1,11 @@
 function files=plotJanuaryNeuralFit(result,outputDir)
 %PLOTJANUARYNEURALFIT Required neural effects, ratios, surface and profiles.
 u=result.Bootstrap.Summary; models=result.Fit.Models; colors=lines(4);
-labels=cell(8,1);
+labels=cell(8,1); runLabel='R4';
+if isfield(result,'TargetRunID') && strcmp(result.TargetRunID,'20240126R3'), runLabel='R3'; end
 for k=1:8
-    labels{k}=sprintf('V%d C%d %s (R4c%d/R2c%d)',u.VisualOrientation(k),u.Contrast(k), ...
-        u.Target(k),u.R4Condition(k),u.R2Condition(k));
+    labels{k}=sprintf('V%d C%d %s (%sc%d/R2c%d)',u.VisualOrientation(k),u.Contrast(k), ...
+        u.Target(k),runLabel,u.R4Condition(k),u.R2Condition(k));
 end
 files=cell(5,1);
 fig=figure('Visible','off','Color','w','Position',[50 50 1250 650]); closeFig=onCleanup(@() close(fig));
@@ -18,7 +19,9 @@ end
 plot([.5 8.5],[0 0],'k:','HandleVisibility','off');
 set(gca,'XTick',1:8,'XTickLabel',labels,'XTickLabelRotation',30);
 xlim([.5 8.5]); ylabel('Opto - R2 baseline (dF/F)');
-title('Eight exact causal comparisons: fixed projections/calibration'); legend('Location','best'); grid on
+titleText='Eight exact causal comparisons: fixed projections/calibration';
+if strcmp(runLabel,'R3'), titleText='Legacy Cluster-1-calibration R3 sensitivity; supplementary only'; end
+title(titleText); legend('Location','best'); grid on
 subplot(2,1,2); hold on
 for m=1:4
     residual=models(m).Prediction-u.EmpiricalDelta;

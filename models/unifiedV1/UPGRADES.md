@@ -9,28 +9,32 @@
 - Empirical neural–behavioral contrast bridge implemented and runtime tested (12/12 checks);
   R4 sensitivity retained; canonical R3/full42 correction validated20/20 and locally checkpointed.
 
-## Current fundamental task - January31 visual transport provenance STOP
-Accepted held-out calibration diagnostic14/14 checkpointed at
-3c44091e402f04f32a1ea3409d7c3fc6aba6e4df, annotated local tag
-unifiedV1Phase-heldout-calibration-transport. No push; earlier checkpoints preserved.
-New Jan31 visual-only transport audit is complete and UNCOMMITTED;13/13 Python tests PASS.
-Decision exactly C. PROVENANCE INSUFFICIENT: native R2 session-green/grid binding cannot
-be independently established. No signed response, prediction, residual or posthoc fit computed.
-Jan31R2 native512x512x110,144TS trials,110saved-valid (10/condition);frames4:10,
-anchor/normalization1:3,20Hz. Actual contrasts0/8/11/15/40, no patterned opto.
-Jan31R0 labels/crop/88413pixel SNR mask pass; mask equals summaryblocks38/39.
-Existing Jan31 affine is identity but source/target and baseline binding absent; no Jan26T reuse.
-Saved R4/R5 entries116/117 specify reference115,green2,baseline2; R2 lacks its own entry/green.
-Nested R2 VDaq.refimg names Jan26green: producer confirms GUI reference only, not registration.
-Frozen a0.000212445635,b0.0281513315124 preserved; original/Cluster2-on-same-R2
-RMSE0.000271775/0.001480355 retained; Jan31 metrics explicitly unavailable (evaluatedN0).
-The needed evidence is an independent Jan31R2 camera/green binding plus existing supported
-reference-to-native mapping or documented unchanged reference grid; do not invent registration.
-Read neural/JAN31_VISUAL_CALIBRATION_TRANSPORT_REVIEW.md and output provenance audit.
-CanonicalR3/Cluster2 and full L-chamber behavior remain primary; net attenuation robust;
-R3 congruent-negative/incongruent-positive points; R4 low-power sensitivity, no universal+ rule.
-No architecture conclusion, parameter fit, model/decoder/calibration/mask change, or push.
-Stop for scientific review; do not begin another analysis or checkpoint this new phase.
+## Current fundamental task - common Reference decoder comparison
+Canonical result remains BLOCKED: validated R2 signed calibration used Cluster1
+visualGain0.010000002423038513; no validated Cluster2/R2 calibration exists.
+Proper Cluster2 R3 parameter optimization is unsupported in that framework.
+No calibration/architecture change; uncertainty alone does not reopen the encoder.
+
+Supplementary R4-to-R3 legacy-calibration sensitivity is runtime validated:
+4/4 adapter tests,36 static/provenance checks and21 result-closure checks pass.
+Gain-only gOpto1=0.6062235421/eta6.1360218427 captures nearly all improvement;
+joint g0.5952772527/eta5.5469616363 improves objective by0.00764067 and remains
+weakly identified across eta[0,10]. These NONCANONICAL sensitivity states are
+ineligible decoder donors. See neural/R3_LEGACY_CALIBRATION_SENSITIVITY_REVIEW.md.
+A clearly supplementary local checkpoint/tag is authorized; no push.
+
+User separately chose the saved Reference FULL vector from historical
+januaryNeuralFit.mat result.FrozenFullParameters (hash a6f32180ffdcb4ee753ebe9a2796d81cb11f88991d9433a1254cafdb62eaed6f).
+Cluster2 visualGain0.0284914350460654, gOpto2=1.0436616252684185,
+etaNorm6.136021842679357, fComplex0.70 are the common fixed reference,
+not an R3 optimum. Preserve the saved three-power vector identically across
+Columnar/FeatureSF/FeatureSFPhase; fit only their existing cluster sigmaRel.
+All42 L blocks (9/17/16) require actual completed-response counts and exact
+trial/block provenance; shared-baseline likelihood counts must not be duplicated.
+Complete one common driver, meaningful tests and diagnostic plots; stop after
+comparison or at ONE documented interactive MATLAB runtime gate.
+No fourth family, upstream refit, September neural use, new mapping/mechanism or push.
+Jan31 checkpoint3eb75b8/tag is complete; protected checkpoints unchanged.
 
 ## Later fundamental/model tasks — only if justified by the bridge
 1. Determine whether an upstream architecture change is necessary.
