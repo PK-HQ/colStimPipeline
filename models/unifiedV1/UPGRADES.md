@@ -9,28 +9,28 @@
 - Empirical neural–behavioral contrast bridge implemented and runtime tested (12/12 checks);
   R4 sensitivity retained; canonical R3/full42 correction validated20/20 and locally checkpointed.
 
-## Current fundamental task - held-out transport review stop
-Validated R3/full42 correction checkpoint fb1de648cd3fddc3ea89e95beea1b3d7d6edf883,
-annotated unifiedV1Phase-r3-canonical-behavioral-target; no push. Earlier tags preserved.
-Held-out calibration diagnostic now complete,14/14 targeted tests pass, UNCOMMITTED.
-Calibration is genuinely R2-only (11 conditions), a0.000212445635,b0.0281513315124;
-no R3/R4 opto neural data used. No replacement calibration or upstream/decoder fit.
-Reference Cluster2 predicts R3 effects inside3/6 marginal CIs and modulations inside3/4;
-six-effect simultaneous consistency fails conditionally (7.138 vs2.603 threshold).
-Independent R2 visual-only RMSE rises from0.000271775(Cluster1 donor) to0.001480355
-(Cluster2 donor); cross-power observation/gain transport is unresolved.
-R11 same-day Cluster1 sensitivity passes saved trial/window/mask/bitmap chain; native
-trial bootstrap seed4172605/5000 shares baseline positions, new code never refits parameters.
-R3/R11 congruent-negative/incongruent-positive point pattern agrees; R11 V90/O0 positive
-modulation is resolved. R4 all-positive pattern is not representative across these runs.
-Model net attenuation sign agrees12/12; raw model net units remain uncalibrated.
-Other Cluster2 neural files exist but their distinct signed-coordinate chains are unvalidated.
-Recommendation: NEED ONE SPECIFIC DATA CHECK. Independently test saved Cluster2 visual-only
-transport on20240131R2 after verifying its existing reference/session projection chain
-(reference115,green2 forR4/R5,alignment97). Existing baseline native/TS and registration
-products found. Do not begin this check before scientific review.
-Review HELD_OUT_CALIBRATION_PROVENANCE_REVIEW.md and HELD_OUT_NEURAL_TRANSPORT_REVIEW.md.
-Full42 behavior unchanged (Cluster2 N17,19.09+/-8.46pp); no decoder fit.
+## Current fundamental task - January31 visual transport provenance STOP
+Accepted held-out calibration diagnostic14/14 checkpointed at
+3c44091e402f04f32a1ea3409d7c3fc6aba6e4df, annotated local tag
+unifiedV1Phase-heldout-calibration-transport. No push; earlier checkpoints preserved.
+New Jan31 visual-only transport audit is complete and UNCOMMITTED;13/13 Python tests PASS.
+Decision exactly C. PROVENANCE INSUFFICIENT: native R2 session-green/grid binding cannot
+be independently established. No signed response, prediction, residual or posthoc fit computed.
+Jan31R2 native512x512x110,144TS trials,110saved-valid (10/condition);frames4:10,
+anchor/normalization1:3,20Hz. Actual contrasts0/8/11/15/40, no patterned opto.
+Jan31R0 labels/crop/88413pixel SNR mask pass; mask equals summaryblocks38/39.
+Existing Jan31 affine is identity but source/target and baseline binding absent; no Jan26T reuse.
+Saved R4/R5 entries116/117 specify reference115,green2,baseline2; R2 lacks its own entry/green.
+Nested R2 VDaq.refimg names Jan26green: producer confirms GUI reference only, not registration.
+Frozen a0.000212445635,b0.0281513315124 preserved; original/Cluster2-on-same-R2
+RMSE0.000271775/0.001480355 retained; Jan31 metrics explicitly unavailable (evaluatedN0).
+The needed evidence is an independent Jan31R2 camera/green binding plus existing supported
+reference-to-native mapping or documented unchanged reference grid; do not invent registration.
+Read neural/JAN31_VISUAL_CALIBRATION_TRANSPORT_REVIEW.md and output provenance audit.
+CanonicalR3/Cluster2 and full L-chamber behavior remain primary; net attenuation robust;
+R3 congruent-negative/incongruent-positive points; R4 low-power sensitivity, no universal+ rule.
+No architecture conclusion, parameter fit, model/decoder/calibration/mask change, or push.
+Stop for scientific review; do not begin another analysis or checkpoint this new phase.
 
 ## Later fundamental/model tasks — only if justified by the bridge
 1. Determine whether an upstream architecture change is necessary.
