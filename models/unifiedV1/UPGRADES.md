@@ -7,24 +7,30 @@
 - Phase/class diagnostic and runtime validation. Local checkpoint:
   `unifiedV1Phase-mechanism-localization` -> `faffe8a40be7bfa084e26f901c0191713bfbb393`.
 - Empirical neural–behavioral contrast bridge implemented and runtime tested (12/12 checks);
-  old R4 output preserved; canonical R3/full42 update passes20/20 targeted checks and awaits review.
+  R4 sensitivity retained; canonical R3/full42 correction validated20/20 and locally checkpointed.
 
-## Current fundamental task - scientific review stop
-Review the verified R2/R3 canonical neural bridge and full usable L-chamber targets.
-R4 is retained as a Cluster1 sensitivity case; its canonical interpretation is superseded.
-R3 net modulation is negative4/4; combined -0.01179813 dF/F,
-CI [-0.01768822,-0.00593034]. Signed modulation is congruent-negative / incongruent-positive
-at the point level; combined -0.00007950, CI [-0.00027827,+0.00012309].
-The old empirical requirement for signed-positive4/4 does not survive R3.
-Full42 behavior has Cluster2 N17, bias19.09 +/-8.46 pp (primary power-matched target).
-The saved20-column subset remains separate (Cluster2 N7, bias17.98 +/-7.76 pp).
-20/20 new targeted Python tests pass; figures reviewed. All new work UNCOMMITTED.
-Recommendation: gather one more diagnostic before deciding on architecture.
-The proposed next diagnostic is power-matched frozen Cluster2 residuals plus R2 visual-only
-predictions under unchanged calibration uncertainty; transport across power remains unvalidated.
-Do not run it before scientific review. No model/decoder fit or new mechanism now.
-Reviews: R3_CANONICAL_PROVENANCE_REVIEW.md, R3_NEURAL_BEHAVIORAL_BRIDGE_REVIEW.md,
-L_CHAMBER_BEHAVIORAL_TARGET_REVIEW.md under models/unifiedV1/neural/.
+## Current fundamental task - held-out transport review stop
+Validated R3/full42 correction checkpoint fb1de648cd3fddc3ea89e95beea1b3d7d6edf883,
+annotated unifiedV1Phase-r3-canonical-behavioral-target; no push. Earlier tags preserved.
+Held-out calibration diagnostic now complete,14/14 targeted tests pass, UNCOMMITTED.
+Calibration is genuinely R2-only (11 conditions), a0.000212445635,b0.0281513315124;
+no R3/R4 opto neural data used. No replacement calibration or upstream/decoder fit.
+Reference Cluster2 predicts R3 effects inside3/6 marginal CIs and modulations inside3/4;
+six-effect simultaneous consistency fails conditionally (7.138 vs2.603 threshold).
+Independent R2 visual-only RMSE rises from0.000271775(Cluster1 donor) to0.001480355
+(Cluster2 donor); cross-power observation/gain transport is unresolved.
+R11 same-day Cluster1 sensitivity passes saved trial/window/mask/bitmap chain; native
+trial bootstrap seed4172605/5000 shares baseline positions, new code never refits parameters.
+R3/R11 congruent-negative/incongruent-positive point pattern agrees; R11 V90/O0 positive
+modulation is resolved. R4 all-positive pattern is not representative across these runs.
+Model net attenuation sign agrees12/12; raw model net units remain uncalibrated.
+Other Cluster2 neural files exist but their distinct signed-coordinate chains are unvalidated.
+Recommendation: NEED ONE SPECIFIC DATA CHECK. Independently test saved Cluster2 visual-only
+transport on20240131R2 after verifying its existing reference/session projection chain
+(reference115,green2 forR4/R5,alignment97). Existing baseline native/TS and registration
+products found. Do not begin this check before scientific review.
+Review HELD_OUT_CALIBRATION_PROVENANCE_REVIEW.md and HELD_OUT_NEURAL_TRANSPORT_REVIEW.md.
+Full42 behavior unchanged (Cluster2 N17,19.09+/-8.46pp); no decoder fit.
 
 ## Later fundamental/model tasks — only if justified by the bridge
 1. Determine whether an upstream architecture change is necessary.
